@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SITTA - Pemesanan Bahan Ajar</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Vue 2 -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="app-header">
+      <h1 class="brand">SITTA • Pemesanan Bahan Ajar</h1>
+      <nav class="tabs">
+        <button :class="{active: tab==='stok'}" @click="tab='stok'">Stok</button>
+        <button :class="{active: tab==='order'}" @click="tab='order'">Order</button>
+        <button :class="{active: tab==='tracking'}" @click="tab='tracking'">Tracking DO</button>
+      </nav>
+      <div class="header-actions">
+        <small>UT • Aplikasi Praktikum Vue.js</small>
+      </div>
+    </header>
+
+    <main class="main">
+      <section v-if="loading" class="loading">Memuat data...</section>
+
+      <section v-if="!loading">
+        <ba-stock-table v-if="tab==='stok'"
+                        :stok="data.stok"
+                        :upbjj-list="data.upbjjList"
+                        :kategori-list="data.kategoriList"
+                        @update-stok="onUpdateStok"
+                        @create-stok="onCreateStok"
+                        @delete-stok="onDeleteStok"></ba-stock-table>
+
+        <order-form v-if="tab==='order'"
+                    :paket-list="data.paket"
+                    :upbjj-list="data.upbjjList"
+                    :pengiriman-list="data.pengirimanList"></order-form>
+
+        <do-tracking v-if="tab==='tracking'"
+                     :tracking="data.tracking"
+                     :paket-list="data.paket"
+                     :upbjj-list="data.upbjjList"></do-tracking>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Made for STSI4209 • Vue.js Practical Task</small>
+    </footer>
+
+    <!-- Templates (loaded as inline but we also keep separate files under /templates/) -->
+    <div id="tpl-stock" style="display:none">
+      <!-- handled in components file -->
+    </div>
+  </div>
+
+  <!-- services & components -->
+  <script src="js/services/api.js"></script>
+  <script src="js/components/status-badge.js"></script>
+  <script src="js/components/app-modal.js"></script>
+  <script src="js/components/stock-table.js"></script>
+  <script src="js/components/order-form.js"></script>
+  <script src="js/components/do-tracking.js"></script>
+
+  <!-- app root -->
+  <script src="js/app.js"></script>
+</body>
+</html>

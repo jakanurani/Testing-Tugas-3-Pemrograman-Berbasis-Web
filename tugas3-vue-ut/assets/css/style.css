@@ -1,0 +1,70 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#94a3b8;
+  --accent:#06b6d4;
+  --success:#16a34a;
+  --warn:#f97316;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: linear-gradient(180deg,#071024 0%, #081428 100%);
+  color:#e6eef8;
+  min-height:100vh;
+}
+.app{max-width:1100px;margin:28px auto;padding:20px}
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-bottom:18px;
+}
+.brand{margin:0;font-weight:700;letter-spacing:0.2px}
+.tabs button{
+  background:transparent;border:none;color:var(--muted);padding:8px 12px;border-radius:8px;margin-right:6px;cursor:pointer;
+}
+.tabs button.active{background:var(--glass);color:var(--accent);box-shadow:0 6px 18px rgba(6,182,212,0.06)}
+.header-actions small{color:var(--muted)}
+
+.main{background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:18px;border-radius:14px;box-shadow: 0 6px 40px rgba(2,6,23,0.6)}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.03)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.input, select, textarea{
+  background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;color:inherit;min-width:140px
+}
+.btn{background:var(--accent);border:none;padding:8px 12px;border-radius:8px;color:#022;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+
+.table{
+  width:100%;border-collapse:collapse;margin-top:8px
+}
+.table thead th{ text-align:left;padding:10px 8px;color:var(--muted);font-size:13px }
+.table tbody td{ padding:12px 8px;border-top:1px solid rgba(255,255,255,0.02);vertical-align:middle }
+.kode{font-weight:600;color:#fff}
+.price{font-weight:600}
+.qty{font-weight:600}
+
+.status-dot{display:inline-flex;align-items:center;gap:8px}
+.status-dot .dot{width:12px;height:12px;border-radius:50%}
+
+.tooltip{
+  position:relative;display:inline-block
+}
+.tooltip .tiptext{
+  visibility:hidden;width:220px;background:#031025;color:#bfeaf5;text-align:left;padding:8px;border-radius:8px;position:absolute;z-index:20;left:0;top:28px;border:1px solid rgba(255,255,255,0.03)
+}
+.tooltip:hover .tiptext{visibility:visible}
+
+/* small screens */
+@media (max-width:800px){
+  .table thead{display:none}
+  .table tbody td{display:block;padding:8px}
+  .table tbody tr{margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,0.01);overflow:hidden}
+}
+.app-footer{margin-top:18px;text-align:center;color:var(--muted)}
